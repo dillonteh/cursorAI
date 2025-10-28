@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High School Sports Booking</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>High School Sports Information & Booking</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Team Logistics & Hotel Booking</h2>
+      <form id="booking-form">
+        <div class="grid">
+          <div class="field">
+            <label for="school_id">School</label>
+            <select id="school_id" name="school_id" required></select>
+          </div>
+          <div class="field">
+            <label for="sport_id">Sport</label>
+            <select id="sport_id" name="sport_id" required></select>
+          </div>
+          <div class="field">
+            <label for="event_id">Event</label>
+            <select id="event_id" name="event_id" required></select>
+          </div>
+          <div class="field">
+            <label for="num_students"># Students</label>
+            <input type="number" id="num_students" name="num_students" min="0" required />
+          </div>
+          <div class="field">
+            <label for="num_coaches"># Coaches</label>
+            <input type="number" id="num_coaches" name="num_coaches" min="0" required />
+          </div>
+          <div class="field">
+            <label for="hotel_preference">Hotel Preference</label>
+            <input type="text" id="hotel_preference" name="hotel_preference" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="rooms_needed">Rooms Needed</label>
+            <input type="number" id="rooms_needed" name="rooms_needed" min="0" />
+          </div>
+          <div class="field">
+            <label for="arrival_date">Arrival Date</label>
+            <input type="date" id="arrival_date" name="arrival_date" required />
+          </div>
+          <div class="field">
+            <label for="departure_date">Departure Date</label>
+            <input type="date" id="departure_date" name="departure_date" required />
+          </div>
+          <div class="field field-inline">
+            <input type="checkbox" id="bus_needed" name="bus_needed" />
+            <label for="bus_needed">Need Bus Transportation</label>
+          </div>
+          <div class="field field-col">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any additional information"></textarea>
+          </div>
+        </div>
+
+        <fieldset class="contact">
+          <legend>Primary Contact</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="contact_name">Name</label>
+              <input type="text" id="contact_name" name="contact_name" required />
+            </div>
+            <div class="field">
+              <label for="contact_email">Email</label>
+              <input type="email" id="contact_email" name="contact_email" required />
+            </div>
+            <div class="field">
+              <label for="contact_phone">Phone</label>
+              <input type="tel" id="contact_phone" name="contact_phone" placeholder="Optional" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Submit Booking</button>
+        </div>
+
+        <div id="message" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Recent Bookings</h2>
+      <div id="bookings"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> High School Athletics</p>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
